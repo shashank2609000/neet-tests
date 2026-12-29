@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physical Pharmaceutics — 30-Q Online Sample Test (15 Min)</title>
+<style>
+  :root {
+    --bg: #f3f6f9;
+    --surface: #ffffff;
+    --surface-2: #edf2f7;
+    --border: #d5dfe9;
+    --text: #1b2430;
+    --muted: #586677;
+    --navy: #0f2942;
+    --navy-2: #163b5c;
+    --navy-text: #eaf1f8;
+    --navy-muted: #9eb3c7;
+    --accent: #0d9488;
+    --accent-soft: #e6f6f4;
+    --ok: #15803d;
+    --ok-bg: #e7f6ec;
+    --bad: #b91c1c;
+    --bad-bg: #fdecec;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --review: #7c3aed;
+    --review-bg: #f3e8ff;
+    --shadow: 0 2px 12px rgba(15, 23, 42, 0.07);
+    --fscale: 15px;
+    --radius: 12px;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1220;
+    --surface: #131c2e;
+    --surface-2: #1d293e;
+    --border: #2a3a52;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --navy: #091526;
+    --navy-2: #122642;
+    --accent: #2dd4bf;
+    --accent-soft: #103230;
+    --ok: #4ade80;
+    --ok-bg: #123120;
+    --bad: #f87171;
+    --bad-bg: #3b1919;
+    --warn: #fbbf24;
+    --warn-bg: #3b2a10;
+    --review: #c084fc;
+    --review-bg: #2e1a47;
+    --shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg); color: var(--text);
+    min-height: 100vh;
+  }
+  .hidden { display: none !important; }
+
+  /* Entry / Lock Card */
+  .center-shell {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .entry-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; box-shadow: var(--shadow);
+    width: 100%; max-width: 600px; overflow: hidden;
+  }
+  .entry-banner {
+    background: var(--navy); color: var(--navy-text); padding: 24px 26px;
+    border-bottom: 4px solid var(--accent);
+  }
+  .entry-banner h1 { margin: 0 0 6px; font-size: 21px; line-height: 1.25; }
+  .entry-banner p { margin: 0; color: var(--navy-muted); font-size: 13.5px; }
+  .entry-body { padding: 22px 26px 26px; }
+  .meta-pills {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px;
+  }
+  .meta-pill {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px; text-align: center;
+  }
+  .meta-pill strong { display: block; font-size: 16px; color: var(--accent); }
+  .meta-pill span { font-size: 11.5px; color: var(--muted); }
+  .rules {
+    background: var(--surface-2); border-left: 4px solid var(--accent);
+    border-radius: 8px; padding: 12px 15px; margin-bottom: 18px; font-size: 13px; line-height: 1.5;
+  }
+  .rules ul { margin: 6px 0 0; padding-left: 18px; }
+  .field { margin-bottom: 13px; }
+  .field label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 5px; }
+  .field input {
+    width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+    border-radius: 8px; background: var(--surface); color: var(--text); font-size: 14px;
+  }
+  .field input:focus { outline: none; border-color: var(--accent); }
+  .err-msg { color: var(--bad); font-size: 12.5px; margin: 6px 0 10px; min-height: 18px; }
+
+  /* Buttons */
+  .btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: background 0.15s, filter 0.15s;
+  }
+  .btn:hover { background: var(--surface-2); }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .btn-primary:hover { filter: brightness(0.93); background: var(--accent); }
+  .btn-navy { background: var(--navy); border-color: var(--navy); color: #ffffff; }
+  .btn-navy:hover { background: var(--navy-2); }
+  .btn-danger { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+  .btn-review { background: var(--review-bg); border-color: var(--review); color: var(--review); }
+  .btn-block { width: 100%; padding: 11px 16px; font-size: 14.5px; }
+
+  /* Exam Shell */
+  .app { display: flex; min-height: 100vh; }
+  .sidebar {
+    width: 300px; flex-shrink: 0; background: var(--navy); color: var(--navy-text);
+    display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh;
+    overflow-y: auto; z-index: 30;
+  }
+  .brand { padding: 18px 18px 14px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+  .brand h2 { margin: 0 0 4px; font-size: 16px; color: #fff; }
+  .brand .sub { font-size: 12px; color: var(--navy-muted); }
+  .sb-box {
+    margin: 12px 14px 4px; padding: 11px 12px; border-radius: 10px;
+    background: rgba(255,255,255,0.07); font-size: 12.5px;
+  }
+  .sb-student strong { display: block; color: #fff; font-size: 13.5px; }
+  .sb-student span { color: var(--navy-muted); font-size: 11.5px; }
+  .timer-box {
+    text-align: center; padding: 12px 10px;
+  }
+  .timer-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--navy-muted); }
+  .timer-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 28px; font-weight: 800; color: #2dd4bf; margin-top: 2px;
+  }
+  .timer-box.warn .timer-val { color: #fbbf24; }
+  .timer-box.crit .timer-val { color: #f87171; }
+  .palette-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; padding: 10px 14px;
+  }
+  .p-btn {
+    border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08);
+    color: var(--navy-text); border-radius: 7px; height: 34px; font-size: 12.5px;
+    font-weight: 700; cursor: pointer;
+  }
+  .p-btn.current { outline: 2px solid #2dd4bf; outline-offset: 1px; }
+  .p-btn.answered { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .p-btn.review { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+  .p-btn.ans-review { background: #7c3aed; border-color: #2dd4bf; border-width: 2px; color: #fff; }
+  .p-btn.not-ans { background: #dc2626; border-color: #dc2626; color: #fff; }
+  .legend {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px 14px 12px;
+    font-size: 11px; color: var(--navy-muted);
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+  .sb-actions {
+    margin-top: auto; padding: 14px; border-top: 1px solid rgba(255,255,255,0.12);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+
+  /* Main Area */
+  .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .topbar {
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 10px 18px; display: flex; align-items: center; gap: 10px;
+    flex-wrap: wrap; position: sticky; top: 0; z-index: 20;
+  }
+  .menu-toggle { display: none; }
+  .top-title { flex: 1; min-width: 140px; font-weight: 700; font-size: 14.5px; }
+  .top-controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .alert-banner {
+    background: var(--warn-bg); color: var(--warn); border-bottom: 1px solid var(--warn);
+    padding: 8px 18px; font-size: 13px; font-weight: 600; text-align: center;
+  }
+  .alert-banner.crit { background: var(--bad-bg); color: var(--bad); border-bottom-color: var(--bad); }
+  .content {
+    padding: 20px; max-width: 880px; width: 100%; margin: 0 auto; font-size: var(--fscale);
+  }
+  .q-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 24px;
+  }
+  .q-header {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    margin-bottom: 14px; flex-wrap: wrap;
+  }
+  .q-num { font-size: 13.5px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+  .q-tag {
+    font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 99px;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  .q-text { font-size: 1.08em; line-height: 1.5; font-weight: 600; margin-bottom: 18px; }
+  .opts { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 10px;
+    background: var(--surface); cursor: pointer; text-align: left; color: var(--text);
+    font-size: 0.96em; line-height: 1.4; transition: border-color 0.15s, background 0.15s;
+  }
+  .opt:hover { border-color: var(--accent); background: var(--surface-2); }
+  .opt.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .opt-key {
+    width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 12.5px; border: 1.5px solid var(--border);
+    background: var(--surface-2);
+  }
+  .opt.selected .opt-key { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .q-footer {
+    margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .q-footer-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* Result Screen */
+  .result-wrap { max-width: 920px; margin: 0 auto; padding: 22px 18px 50px; }
+  .res-hero {
+    background: var(--navy); color: #fff; border-radius: 16px; padding: 22px 26px;
+    border-bottom: 4px solid var(--accent); margin-bottom: 18px;
+  }
+  .res-hero h1 { margin: 0 0 4px; font-size: 22px; }
+  .res-hero p { margin: 0; color: var(--navy-muted); font-size: 13.5px; }
+  .stat-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    gap: 10px; margin-bottom: 18px;
+  }
+  .stat-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 13px; text-align: center; box-shadow: var(--shadow);
+  }
+  .stat-card strong { display: block; font-size: 22px; margin-bottom: 2px; }
+  .stat-card span { font-size: 11.5px; color: var(--muted); }
+  .stat-ok strong { color: var(--ok); }
+  .stat-bad strong { color: var(--bad); }
+  .stat-acc strong { color: var(--accent); }
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .f-btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    padding: 6px 13px; border-radius: 99px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .f-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .rev-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 12px; box-shadow: var(--shadow);
+  }
+  .rev-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; text-transform: uppercase;
+  }
+  .b-correct { background: var(--ok-bg); color: var(--ok); }
+  .b-wrong { background: var(--bad-bg); color: var(--bad); }
+  .b-left { background: var(--surface-2); color: var(--muted); }
+  .rev-opt {
+    padding: 7px 10px; border-radius: 7px; border: 1px solid var(--border);
+    margin: 5px 0; font-size: 13.5px;
+  }
+  .rev-opt.is-correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+  .rev-opt.is-wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); font-weight: 600; }
+  .exp-box {
+    margin-top: 10px; padding: 10px 12px; border-radius: 8px;
+    background: var(--surface-2); border-left: 3px solid var(--accent); font-size: 13.5px; line-height: 1.45;
+  }
+
+  /* Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(10, 18, 30, 0.6);
+    display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+  }
+  .modal {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    max-width: 440px; width: 100%; padding: 20px 22px; box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+  }
+  .modal h3 { margin: 0 0 8px; font-size: 17px; }
+  .modal p { margin: 0 0 16px; font-size: 13.8px; color: var(--muted); line-height: 1.45; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    .sidebar {
+      position: fixed; left: -310px; transition: left 0.2s ease;
+    }
+    .sidebar.open { left: 0; }
+    .menu-toggle { display: inline-flex; }
+    .meta-pills { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ENTRY SCREEN -->
+<section id="entryView" class="center-shell">
+  <div class="entry-card">
+    <div class="entry-banner">
+      <h1>Physical Pharmaceutics — Sample Online Test</h1>
+      <p>Testing Build (Netlify + Google Sheets + Apps Script)</p>
+    </div>
+    <div class="entry-body">
+      <div class="meta-pills">
+        <div class="meta-pill"><strong>30</strong><span>Questions</span></div>
+        <div class="meta-pill"><strong>15 Min</strong><span>No Pause Timer</span></div>
+        <div class="meta-pill"><strong>+4 / &minus;1 / 0</strong><span>Max 120 Marks</span></div>
+      </div>
+      <div class="rules">
+        <strong>Test Rules:</strong>
+        <ul>
+          <li>Timer runs continuously once started &mdash; closing or refreshing the browser will <strong>not</strong> pause it.</li>
+          <li>Before submitting, you may use <strong>Restart</strong> to clear answers (the clock keeps running).</li>
+          <li>At <strong>00:00</strong>, your test submits automatically.</li>
+          <li><strong>No retake</strong> is allowed after submission. Answers &amp; explanations appear after submit.</li>
+        </ul>
+      </div>
+      <div class="field">
+        <label for="inName">Full Name *</label>
+        <input id="inName" type="text" placeholder="Enter your full name" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="inId">Roll No. / Phone Number (Unique ID) *</label>
+        <input id="inId" type="text" placeholder="e.g., PP-01 or 9876543210">
+      </div>
+      <div class="field">
+        <label for="inBatch">Batch / Section (Optional)</label>
+        <input id="inBatch" type="text" placeholder="e.g., Testing Batch">
+      </div>
+      <div id="entryErr" class="err-msg"></div>
+      <button id="startBtn" class="btn btn-primary btn-block">Start Test Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- EXAM VIEW -->
+<section id="examView" class="app hidden">
+  <aside id="sidebar" class="sidebar">
+    <div class="brand">
+      <h2>Sample Online Test</h2>
+      <div class="sub">Physical Pharmaceutics &bull; 30 Qs</div>
+    </div>
+    <div class="sb-box sb-student">
+      <strong id="sbName">&mdash;</strong>
+      <span id="sbId">&mdash;</span>
+    </div>
+    <div id="timerBox" class="sb-box timer-box">
+      <div class="timer-label">Time Remaining (No Pause)</div>
+      <div id="timerVal" class="timer-val">15:00</div>
+    </div>
+    <div id="palette" class="palette-grid"></div>
+    <div class="legend">
+      <div class="leg-item"><span class="dot" style="background:#16a34a"></span>Answered (<span id="cntAns">0</span>)</div>
+      <div class="leg-item"><span class="dot" style="background:#dc2626"></span>Not Ans (<span id="cntNot">0</span>)</div>
+      <div class="leg-item"><span class="dot" style="background:#7c3aed"></span>Review (<span id="cntRev">0</span>)</div>
+      <div class="leg-item"><span class="dot" style="background:rgba(255,255,255,0.2)"></span>Unvisited (<span id="cntUnv">30</span>)</div>
+    </div>
+    <div class="sb-actions">
+      <button id="restartBtn" class="btn btn-danger">Restart Answers (Timer Keeps Running)</button>
+      <button id="submitBtnSide" class="btn btn-primary">Submit Test</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button id="menuBtn" class="btn menu-toggle">Palette</button>
+      <div class="top-title">Q<span id="topQNum">1</span> of 30</div>
+      <div class="top-controls">
+        <button id="fontMinus" class="btn" title="Decrease font">A-</button>
+        <button id="fontPlus" class="btn" title="Increase font">A+</button>
+        <button id="themeBtn" class="btn">Dark</button>
+      </div>
+    </header>
+    <div id="warnBanner" class="alert-banner hidden"></div>
+    <div class="content">
+      <div class="q-card">
+        <div class="q-header">
+          <div id="qNumLabel" class="q-num">Question 1</div>
+          <div id="qTag" class="q-tag">PYQ</div>
+        </div>
+        <div id="qText" class="q-text"></div>
+        <div id="optList" class="opts"></div>
+        <div class="q-footer">
+          <div class="q-footer-group">
+            <button id="prevBtn" class="btn">&larr; Previous</button>
+            <button id="clearBtn" class="btn">Clear Response</button>
+            <button id="markBtn" class="btn btn-review">Mark for Review</button>
+          </div>
+          <button id="nextBtn" class="btn btn-navy">Save &amp; Next &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- PENDING UPLOAD VIEW -->
+<section id="pendingView" class="center-shell hidden">
+  <div class="entry-card">
+    <div class="entry-banner">
+      <h1>Test Locked &mdash; Waiting to Upload</h1>
+      <p id="pendingSubtitle">Your answers are safely saved on this device.</p>
+    </div>
+    <div class="entry-body">
+      <p id="pendingMsg" style="font-size:14px; line-height:1.5; margin-top:0;"></p>
+      <div class="err-msg" id="pendingErr"></div>
+      <button id="retryBtn" class="btn btn-primary btn-block">Retry Send to Teacher</button>
+    </div>
+  </div>
+</section>
+
+<!-- RESULT & REVIEW VIEW -->
+<section id="resultView" class="hidden">
+  <div class="result-wrap">
+    <div class="res-hero">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+        <div>
+          <h1>Test Submitted &mdash; Result Summary</h1>
+          <p id="resStudentMeta">&mdash;</p>
+        </div>
+        <button id="themeBtnRes" class="btn" style="background:rgba(255,255,255,0.12); border-color:rgba(255,255,255,0.25); color:#fff;">Dark</button>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card stat-acc"><strong id="rScore">0/120</strong><span>Total Score</span></div>
+      <div class="stat-card stat-ok"><strong id="rCorrect">0</strong><span>Correct (+4)</span></div>
+      <div class="stat-card stat-bad"><strong id="rWrong">0</strong><span>Wrong (&minus;1)</span></div>
+      <div class="stat-card"><strong id="rLeft">0</strong><span>Left (0)</span></div>
+      <div class="stat-card stat-acc"><strong id="rAcc">0%</strong><span>Accuracy</span></div>
+      <div class="stat-card"><strong id="rTime">00:00</strong><span>Time Taken</span></div>
+      <div class="stat-card"><strong id="rTabs">0</strong><span>Tab Switches</span></div>
+      <div class="stat-card"><strong id="rType" style="font-size:15px;">Manual</strong><span>Submit Type</span></div>
+    </div>
+
+    <h2 style="font-size:17px; margin:18px 0 10px;">Individual Question Attempt Review</h2>
+    <div class="filter-bar">
+      <button class="f-btn active" data-filter="all">All (30)</button>
+      <button class="f-btn" data-filter="correct">Correct</button>
+      <button class="f-btn" data-filter="wrong">Wrong</button>
+      <button class="f-btn" data-filter="left">Left</button>
+    </div>
+    <div id="reviewList"></div>
+  </div>
+</section>
+
+<!-- IN-PAGE MODAL -->
+<div id="modalBg" class="modal-bg hidden">
+  <div class="modal">
+    <h3 id="modalTitle">Confirm</h3>
+    <p id="modalBody"></p>
+    <div class="modal-actions">
+      <button id="modalCancel" class="btn">Cancel</button>
+      <button id="modalConfirm" class="btn btn-primary">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// CONFIGURATION: Paste your deployed Google Apps Script Web App URL below.
+// =========================================================================
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwmxMuMbdmo-7jxUoX2AIkJVdqxfzXgs88GwSw_kNN4-DXpLL94fsyCy_5WiH41LUTL/exec";
+const DURATION_MS = 15 * 60 * 1000; // 15 minutes (no pause)
+const STORAGE_KEY = "pp_sample_test_v1_state";
+
+// Questions ONLY (Zero answers or explanations stored in frontend!)
+const QUESTIONS = [{"id": "Q1", "num": 1, "tag": "GPAT 2020 PYQ", "question": "Which statement is most accurate regarding limitations of the Arrhenius relationship for stability prediction?", "options": {"A": "Same degradation mechanism may predominate at all temperatures", "B": "Lower relative humidity and oxygen solubility occur at higher temperatures", "C": "Moisture concentration remains identical at all temperatures", "D": "Reaction order never changes with temperature"}}, {"id": "Q2", "num": 2, "tag": "GPAT 2021 PYQ", "question": "The relationship between vapor pressure and absolute temperature of a liquid is expressed by the:", "options": {"A": "Stokes equation", "B": "Clausius–Clapeyron equation", "C": "Noyes–Whitney equation", "D": "Henderson–Hasselbalch equation"}}, {"id": "Q3", "num": 3, "tag": "GPAT 2020 PYQ", "question": "Which statement is FALSE regarding amorphous solids?", "options": {"A": "They possess higher solubility than crystalline forms", "B": "They lack long-range three-dimensional molecular order", "C": "They exhibit a sharp, fixed melting point", "D": "They generally dissolve faster than stable polymorphs"}}, {"id": "Q4", "num": 4, "tag": "State DI / Pharmacist", "question": "A substance existing in two or more crystalline forms with different lattice arrangements is exhibiting:", "options": {"A": "Isomorphism", "B": "Polymorphism", "C": "Allotropy only", "D": "Deliquescence"}}, {"id": "Q5", "num": 5, "tag": "GPAT / NIPER", "question": "Which intermolecular force is the strongest among van der Waals interactions between permanent dipoles?", "options": {"A": "London dispersion force", "B": "Debye induction force", "C": "Keesom orientation force", "D": "Excluded volume repulsion"}}, {"id": "Q6", "num": 6, "tag": "State DI / GPAT", "question": "In which liquid crystal mesophase do rod-like molecules possess long-range orientational order without positional order?", "options": {"A": "Smectic", "B": "Nematic", "C": "Cholesteric", "D": "Amorphous glass"}}, {"id": "Q7", "num": 7, "tag": "State DI / Pharmacist", "question": "A liquid crystal whose phase transitions are driven by changes in temperature is termed:", "options": {"A": "Lyotropic", "B": "Thermotropic", "C": "Amorphous", "D": "Polymorphic"}}, {"id": "Q8", "num": 8, "tag": "State DI / Pharmacist", "question": "Which liquid crystal subtype arranges parallel mesogens in thin layers rotated slightly from one layer to the next in a helical pitch?", "options": {"A": "Smectic A", "B": "Cholesteric (chiral nematic)", "C": "Cubic lyotropic", "D": "Glassy state"}}, {"id": "Q9", "num": 9, "tag": "GPAT / NIPER", "question": "Which gas liquefaction method forces the compressed gas to perform external mechanical work by pushing a piston during adiabatic expansion?", "options": {"A": "Faraday method", "B": "Linde method", "C": "Claude method", "D": "Raoult method"}}, {"id": "Q10", "num": 10, "tag": "State DI / GPAT", "question": "Which equation modifies the ideal gas law by accounting for molecular volume (b) and intermolecular attraction (a)?", "options": {"A": "Boyle's equation", "B": "van der Waals equation", "C": "Fick's equation", "D": "Ostwald–Freundlich equation"}}, {"id": "Q11", "num": 11, "tag": "GPAT / GATE", "question": "The Gibbs phase rule for a non-reacting heterogeneous system at equilibrium is:", "options": {"A": "F = C - P + 1", "B": "F = C - P + 2", "C": "F = C + P - 2", "D": "F = P - C + 2"}}, {"id": "Q12", "num": 12, "tag": "GPAT / NIPER", "question": "At the triple point of a pure one-component system (such as water), the number of degrees of freedom (F) is:", "options": {"A": "0 (invariant)", "B": "1 (univariant)", "C": "2 (bivariant)", "D": "3 (trivariant)"}}, {"id": "Q13", "num": 13, "tag": "State DI / Pharmacist", "question": "A binary solid mixture exhibiting a single minimum melting point lower than either pure component is called a/an:", "options": {"A": "Azeotrope", "B": "Eutectic mixture", "C": "Co-crystal", "D": "Clathrate"}}, {"id": "Q14", "num": 14, "tag": "GPAT 2022 PYQ", "question": "Which property is most characteristic of a crystalline solid compared with an amorphous solid?", "options": {"A": "Isotropic refractive index", "B": "Absence of a definite melting point", "C": "Anisotropic physical properties and sharp melting point", "D": "Higher Gibbs free energy"}}, {"id": "Q15", "num": 15, "tag": "NIPER / GPAT", "question": "When a crystalline substance converts irreversibly to a more stable polymorph with no reverse transition possible below the melting point, the polymorphism is:", "options": {"A": "Enantiotropic", "B": "Monotropic", "C": "Pseudopolymorphic", "D": "Amorphous"}}, {"id": "Q16", "num": 16, "tag": "GPAT / NIPER", "question": "Hydrates and solvates of an active pharmaceutical ingredient are formally termed:", "options": {"A": "Isomers", "B": "Pseudopolymorphs", "C": "Eutectics", "D": "Enantiomers"}}, {"id": "Q17", "num": 17, "tag": "State DI / Pharmacist", "question": "Above the critical temperature (T_c), a gas:", "options": {"A": "Liquefies immediately at 1 atm", "B": "Cannot be liquefied regardless of applied pressure", "C": "Converts spontaneously into a solid", "D": "Exhibits zero kinetic energy"}}, {"id": "Q18", "num": 18, "tag": "GPAT / GATE", "question": "The critical point of carbon dioxide (CO₂), widely used for supercritical fluid extraction, is approximately:", "options": {"A": "31.1°C and 72.8 atm", "B": "100°C and 1 atm", "C": "0°C and 218 atm", "D": "374°C and 10 atm"}}, {"id": "Q19", "num": 19, "tag": "State DI / Pharmacist", "question": "The dielectric constant (ε) of pure water at 25°C is approximately:", "options": {"A": "2.0", "B": "24.3", "C": "42.5", "D": "78.5"}}, {"id": "Q20", "num": 20, "tag": "GPAT / NIPER", "question": "Relative humidity (RH) at 100% signifies that the surrounding air is:", "options": {"A": "Completely dry", "B": "Saturated and at its dew point", "C": "At its critical temperature", "D": "Free of water vapor"}}, {"id": "Q21", "num": 21, "tag": "State DI / Pharmacist", "question": "Which instrument is commonly used to measure ambient relative humidity?", "options": {"A": "Pycnometer", "B": "Hygrometer", "C": "Stalagmometer", "D": "Refractometer"}}, {"id": "Q22", "num": 22, "tag": "GPAT / NIPER", "question": "The glassy state of a polymer or drug is characterized by:", "options": {"A": "Regular repeating unit cells", "B": "Freezing of molecular mobility below the glass transition temperature (T_g)", "C": "Sharp endothermic melting peak only", "D": "Complete fluidity like water"}}, {"id": "Q23", "num": 23, "tag": "State DI / Pharmacist", "question": "Which property describes dipole moment (μ) of a polar molecule?", "options": {"A": "μ = q / d", "B": "μ = q × d", "C": "μ = d / q", "D": "μ = q² × d"}}, {"id": "Q24", "num": 24, "tag": "GPAT / NIPER", "question": "Among cocoa butter polymorphs, which form is thermodynamically most stable with a melting point around 34–35°C?", "options": {"A": "γ (gamma)", "B": "α (alpha)", "C": "β' (beta-prime)", "D": "β (beta)"}}, {"id": "Q25", "num": 25, "tag": "State DI / Pharmacist", "question": "Which parameter represents molar refraction combined with surface tension to elucidate molecular structure?", "options": {"A": "Parachor", "B": "Dipole moment", "C": "Dielectric constant", "D": "Osmolarity"}}, {"id": "Q26", "num": 26, "tag": "GPAT / NIPER", "question": "Match List I with List II regarding intermolecular forces and states of matter:", "options": {"A": "A-II, B-III, C-I, D-IV", "B": "A-III, B-II, C-IV, D-I", "C": "A-I, B-IV, C-II, D-III", "D": "A-IV, B-I, C-III, D-II"}}, {"id": "Q27", "num": 27, "tag": "State DI / Pharmacist", "question": "Which term describes the temperature at which a solid transforms reversibly into a different polymorphic solid form?", "options": {"A": "Boiling point", "B": "Transition temperature", "C": "Cloud point", "D": "Krafft point"}}, {"id": "Q28", "num": 28, "tag": "GPAT / GATE", "question": "Calculate the degrees of freedom for an aqueous binary system of phenol and water containing two conjugate liquid phases in equilibrium at constant pressure (condensed phase rule):", "options": {"A": "0", "B": "1", "C": "2", "D": "3"}}, {"id": "Q29", "num": 29, "tag": "State DI / Pharmacist", "question": "Rapid cooling of a molten drug or spray-drying a solution most often yields which solid state?", "options": {"A": "Single crystal", "B": "Amorphous solid", "C": "Stable β-polymorph", "D": "Eutectic hydrate"}}, {"id": "Q30", "num": 30, "tag": "GPAT / NIPER", "question": "In the van der Waals equation, the constant a reflects:", "options": {"A": "Excluded molecular volume", "B": "Strength of intermolecular attractive forces", "C": "Universal gas constant", "D": "Critical pressure only"}}];
+
+let state = loadState() || null;
+let timerInterval = null;
+let fontSize = 15;
+let activeFilter = "all";
+let modalCallback = null;
+
+function $(id) { return document.getElementById(id); }
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return null; }
+}
+
+function saveState() {
+  if (!state) return;
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function formatSec(sec) {
+  sec = Math.max(0, Math.floor(sec));
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+
+function showView(id) {
+  ["entryView", "examView", "pendingView", "resultView"].forEach(v => {
+    $(v).classList.toggle("hidden", v !== id);
+  });
+}
+
+function openModal(title, body, confirmLabel, onConfirm, isDanger) {
+  $("modalTitle").textContent = title;
+  $("modalBody").textContent = body;
+  const cBtn = $("modalConfirm");
+  cBtn.textContent = confirmLabel;
+  cBtn.className = "btn " + (isDanger ? "btn-danger" : "btn-primary");
+  modalCallback = onConfirm;
+  $("modalBg").classList.remove("hidden");
+}
+
+function closeModal() {
+  $("modalBg").classList.add("hidden");
+  modalCallback = null;
+}
+
+$("modalCancel").onclick = closeModal;
+$("modalConfirm").onclick = () => {
+  const fn = modalCallback;
+  closeModal();
+  if (fn) fn();
+};
+
+// Theme Toggle
+function toggleTheme() {
+  const root = document.documentElement;
+  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  root.setAttribute("data-theme", next);
+  const lbl = next === "dark" ? "Light" : "Dark";
+  $("themeBtn").textContent = lbl;
+  $("themeBtnRes").textContent = lbl;
+}
+$("themeBtn").onclick = toggleTheme;
+$("themeBtnRes").onclick = toggleTheme;
+
+$("fontMinus").onclick = () => {
+  fontSize = Math.max(12, fontSize - 1);
+  document.documentElement.style.setProperty("--fscale", fontSize + "px");
+};
+$("fontPlus").onclick = () => {
+  fontSize = Math.min(21, fontSize + 1);
+  document.documentElement.style.setProperty("--fscale", fontSize + "px");
+};
+
+$("menuBtn").onclick = () => $("sidebar").classList.toggle("open");
+
+// Tab switch tracking
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && state && state.phase === "in_progress") {
+    state.tabSwitches = (state.tabSwitches || 0) + 1;
+    saveState();
+  }
+});
+
+// Start Test
+$("startBtn").onclick = () => {
+  const fullName = $("inName").value.trim();
+  const uniqueId = $("inId").value.trim();
+  const batch = $("inBatch").value.trim();
+  if (!fullName || !uniqueId) {
+    $("entryErr").textContent = "Please enter both Full Name and Roll No. / Phone Number.";
+    return;
+  }
+  $("entryErr").textContent = "";
+  const now = Date.now();
+  state = {
+    phase: "in_progress",
+    fullName,
+    uniqueId,
+    batch,
+    startTime: now,
+    endTime: now + DURATION_MS,
+    currentIdx: 0,
+    answers: {},
+    marked: {},
+    visited: { Q1: true },
+    tabSwitches: 0,
+    submitType: null,
+    timeTaken: null,
+    result: null
+  };
+  saveState();
+  bootExam();
+};
+
+function bootExam() {
+  showView("examView");
+  $("sbName").textContent = state.fullName;
+  $("sbId").textContent = state.uniqueId + (state.batch ? " • " + state.batch : "");
+  renderPalette();
+  renderQuestion();
+  startClock();
+}
+
+function startClock() {
+  if (timerInterval) clearInterval(timerInterval);
+  const tick = () => {
+    if (!state || state.phase !== "in_progress") {
+      clearInterval(timerInterval);
+      return;
+    }
+    const remSec = Math.ceil((state.endTime - Date.now()) / 1000);
+    $("timerVal").textContent = formatSec(remSec);
+    const tBox = $("timerBox");
+    const banner = $("warnBanner");
+    if (remSec <= 120) {
+      tBox.className = "sb-box timer-box crit";
+      banner.className = "alert-banner crit";
+      banner.textContent = "Less than 2 minutes left! Test will auto-submit at 00:00.";
+      banner.classList.remove("hidden");
+    } else if (remSec <= 300) {
+      tBox.className = "sb-box timer-box warn";
+      banner.className = "alert-banner";
+      banner.textContent = "5 minutes remaining. Review your answers before time runs out.";
+      banner.classList.remove("hidden");
+    } else {
+      tBox.className = "sb-box timer-box";
+      banner.classList.add("hidden");
+    }
+    if (remSec <= 0) {
+      clearInterval(timerInterval);
+      triggerSubmit("Auto-Submitted");
+    }
+  };
+  tick();
+  timerInterval = setInterval(tick, 1000);
+}
+
+function renderPalette() {
+  const pal = $("palette");
+  pal.innerHTML = "";
+  let cAns = 0, cNot = 0, cRev = 0, cUnv = 0;
+
+  QUESTIONS.forEach((q, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "p-btn";
+    btn.textContent = q.num;
+    const isAns = !!state.answers[q.id];
+    const isRev = !!state.marked[q.id];
+    const isVis = !!state.visited[q.id];
+
+    if (isAns && isRev) { btn.classList.add("ans-review"); cRev++; cAns++; }
+    else if (isRev) { btn.classList.add("review"); cRev++; }
+    else if (isAns) { btn.classList.add("answered"); cAns++; }
+    else if (isVis) { btn.classList.add("not-ans"); cNot++; }
+    else { cUnv++; }
+
+    if (idx === state.currentIdx) btn.classList.add("current");
+    btn.onclick = () => {
+      state.currentIdx = idx;
+      state.visited[q.id] = true;
+      saveState();
+      $("sidebar").classList.remove("open");
+      renderPalette();
+      renderQuestion();
+    };
+    pal.appendChild(btn);
+  });
+
+  $("cntAns").textContent = cAns;
+  $("cntNot").textContent = cNot;
+  $("cntRev").textContent = cRev;
+  $("cntUnv").textContent = cUnv;
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[state.currentIdx];
+  state.visited[q.id] = true;
+  $("topQNum").textContent = q.num;
+  $("qNumLabel").textContent = "Question " + q.num + " of " + QUESTIONS.length;
+  $("qTag").textContent = q.tag || "MCQ";
+  $("qText").textContent = q.question;
+
+  const optList = $("optList");
+  optList.innerHTML = "";
+  const chosen = state.answers[q.id] || "";
+
+  ["A", "B", "C", "D"].forEach(k => {
+    const btn = document.createElement("button");
+    btn.className = "opt" + (chosen === k ? " selected" : "");
+    btn.innerHTML = `<span class="opt-key">${k}</span><span></span>`;
+    btn.lastChild.textContent = q.options[k];
+    btn.onclick = () => {
+      state.answers[q.id] = k;
+      saveState();
+      renderQuestion();
+      renderPalette();
+    };
+    optList.appendChild(btn);
+  });
+
+  $("prevBtn").disabled = state.currentIdx === 0;
+  $("markBtn").textContent = state.marked[q.id] ? "Unmark Review" : "Mark for Review";
+  const isLast = state.currentIdx === QUESTIONS.length - 1;
+  $("nextBtn").textContent = isLast ? "Submit Test ✓" : "Save & Next →";
+  $("nextBtn").className = "btn " + (isLast ? "btn-primary" : "btn-navy");
+}
+
+$("prevBtn").onclick = () => {
+  if (state.currentIdx > 0) {
+    state.currentIdx--;
+    saveState();
+    renderPalette();
+    renderQuestion();
+  }
+};
+
+$("nextBtn").onclick = () => {
+  if (state.currentIdx < QUESTIONS.length - 1) {
+    state.currentIdx++;
+    saveState();
+    renderPalette();
+    renderQuestion();
+  } else {
+    $("submitBtnSide").click();
+  }
+};
+
+$("clearBtn").onclick = () => {
+  const q = QUESTIONS[state.currentIdx];
+  delete state.answers[q.id];
+  saveState();
+  renderQuestion();
+  renderPalette();
+};
+
+$("markBtn").onclick = () => {
+  const q = QUESTIONS[state.currentIdx];
+  if (state.marked[q.id]) delete state.marked[q.id];
+  else state.marked[q.id] = true;
+  saveState();
+  renderQuestion();
+  renderPalette();
+};
+
+$("restartBtn").onclick = () => {
+  openModal(
+    "Restart Answers?",
+    "This clears all your selected options and review flags and jumps back to Q1. Your 15-minute timer will NOT pause or reset.",
+    "Clear & Restart",
+    () => {
+      state.answers = {};
+      state.marked = {};
+      state.visited = { Q1: true };
+      state.currentIdx = 0;
+      saveState();
+      renderPalette();
+      renderQuestion();
+    },
+    true
+  );
+};
+
+$("submitBtnSide").onclick = () => {
+  const ansCount = Object.keys(state.answers).length;
+  const leftCount = QUESTIONS.length - ansCount;
+  openModal(
+    "Submit Test Now?",
+    `You have answered ${ansCount} of ${QUESTIONS.length} questions (${leftCount} left). After submission, no retake is allowed.`,
+    "Submit Test",
+    () => triggerSubmit("Manual"),
+    false
+  );
+};
+
+function triggerSubmit(submitType) {
+  if (timerInterval) clearInterval(timerInterval);
+  const elapsedSec = Math.min(DURATION_MS / 1000, Math.round((Date.now() - state.startTime) / 1000));
+  state.phase = "pending_upload";
+  state.submitType = submitType;
+  state.timeTaken = formatSec(elapsedSec);
+  saveState();
+  uploadSubmission();
+}
+
+async function uploadSubmission() {
+  showView("pendingView");
+  $("pendingErr").textContent = "";
+  $("retryBtn").disabled = true;
+  $("pendingMsg").textContent = "Sending your submission to the teacher's Google Sheet...";
+
+  if (!WEB_APP_URL || WEB_APP_URL.includes("PASTE_YOUR_APPS_SCRIPT")) {
+    $("pendingMsg").textContent = "The Apps Script Web App URL has not been pasted into index.html yet.";
+    $("pendingErr").textContent = "Follow README_Setup_Guide.txt steps 2 & 3, then reload and click Retry.";
+    $("retryBtn").disabled = false;
+    return;
+  }
+
+  try {
+    // Use text/plain to bypass CORS OPTIONS preflight with Google Apps Script Web Apps.
+    const resp = await fetch(WEB_APP_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        fullName: state.fullName,
+        uniqueId: state.uniqueId,
+        batch: state.batch,
+        answers: state.answers,
+        timeTaken: state.timeTaken,
+        tabSwitches: state.tabSwitches || 0,
+        submitType: state.submitType || "Manual"
+      })
+    });
+    const data = await resp.json();
+
+    if (data.status === "ok") {
+      state.phase = "submitted";
+      state.result = data;
+      saveState();
+      renderResult();
+    } else if (data.status === "duplicate") {
+      state.phase = "blocked";
+      saveState();
+      $("pendingSubtitle").textContent = "Submission Rejected (Already Submitted)";
+      $("pendingMsg").textContent = data.message || "Retakes are not allowed for this ID.";
+      $("retryBtn").classList.add("hidden");
+    } else {
+      throw new Error(data.message || "Unexpected response from server.");
+    }
+  } catch (err) {
+    $("pendingMsg").textContent = "Could not reach the Google Sheet right now. Your test stays locked and saved on this device.";
+    $("pendingErr").textContent = "Error: " + err.message + " — check your internet connection and click Retry.";
+    $("retryBtn").disabled = false;
+  }
+}
+
+$("retryBtn").onclick = uploadSubmission;
+
+function renderResult() {
+  showView("resultView");
+  const s = state.result.summary;
+  $("resStudentMeta").textContent = `${s.fullName} • ID: ${s.uniqueId}${s.batch ? " • " + s.batch : ""} • Submitted: ${state.result.timestamp || ""}`;
+  $("rScore").textContent = `${s.score}/${s.maxScore}`;
+  $("rCorrect").textContent = s.correct;
+  $("rWrong").textContent = s.wrong;
+  $("rLeft").textContent = s.left;
+  $("rAcc").textContent = `${s.accuracy}%`;
+  $("rTime").textContent = s.timeTaken;
+  $("rTabs").textContent = s.tabSwitches;
+  $("rType").textContent = s.submitType;
+  renderReviewList();
+}
+
+function renderReviewList() {
+  const wrap = $("reviewList");
+  wrap.innerHTML = "";
+  const revMap = {};
+  (state.result.review || []).forEach(r => { revMap[r.qid] = r; });
+
+  const filtered = QUESTIONS.filter(q => {
+    const r = revMap[q.id];
+    if (!r) return false;
+    return activeFilter === "all" || r.status === activeFilter;
+  });
+
+  if (filtered.length === 0) {
+    wrap.innerHTML = `<div class="rev-card" style="text-align:center;color:var(--muted);">No questions in this filter.</div>`;
+    return;
+  }
+
+  filtered.forEach(q => {
+    const r = revMap[q.id];
+    const card = document.createElement("div");
+    card.className = "rev-card";
+
+    const badgeCls = r.status === "correct" ? "b-correct" : (r.status === "wrong" ? "b-wrong" : "b-left");
+    const badgeLbl = r.status === "correct" ? "Correct (+4)" : (r.status === "wrong" ? "Wrong (-1)" : "Left (0)");
+
+    let optsHtml = "";
+    ["A", "B", "C", "D"].forEach(k => {
+      let cls = "rev-opt";
+      let note = "";
+      if (k === r.correct) { cls += " is-correct"; note += " (Correct Answer)"; }
+      if (k === r.selected && r.selected !== r.correct) { cls += " is-wrong"; note += " (Your Choice)"; }
+      else if (k === r.selected && r.selected === r.correct) { note += " (Your Choice)"; }
+      const esc = String(q.options[k]).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      optsHtml += `<div class="${cls}"><strong>(${k})</strong> ${esc}${note}</div>`;
+    });
+
+    const escQ = String(q.question).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    const escExp = String(r.explanation || "No explanation provided.").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+    card.innerHTML = `
+      <div class="rev-top">
+        <strong style="color:var(--accent);">Q${q.num}</strong>
+        <span class="badge ${badgeCls}">${badgeLbl}</span>
+      </div>
+      <div style="font-weight:600; margin-bottom:8px; line-height:1.45;">${escQ}</div>
+      ${optsHtml}
+      <div class="exp-box"><strong>Explanation:</strong> ${escExp}</div>
+    `;
+    wrap.appendChild(card);
+  });
+}
+
+document.querySelectorAll(".f-btn").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeFilter = btn.getAttribute("data-filter");
+    renderReviewList();
+  };
+});
+
+// Boot based on saved state
+if (!state) {
+  showView("entryView");
+} else if (state.phase === "in_progress") {
+  bootExam();
+} else if (state.phase === "pending_upload") {
+  uploadSubmission();
+} else if (state.phase === "submitted" && state.result) {
+  renderResult();
+} else if (state.phase === "blocked") {
+  showView("pendingView");
+  $("pendingSubtitle").textContent = "Submission Rejected (Already Submitted)";
+  $("pendingMsg").textContent = "This ID has already submitted the test. Retakes are not allowed.";
+  $("retryBtn").classList.add("hidden");
+}
+</script>
+</body>
+</html>
